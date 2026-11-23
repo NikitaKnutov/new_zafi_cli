@@ -1,0 +1,44 @@
+version: "3.9"
+services:
+  postgres:
+    image: postgres:18
+    container_name: bclient-postgres
+    environment:
+      POSTGRES_USER: nikita
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+      POSTGRES_DB: postgres
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    networks:
+      - bclient-network
+
+  redis:
+    image: redis:8.10
+    container_name: bclient-redis
+    networks:
+      - bclient-network
+
+  # override environment for app service so it points to local postgres/redis when using this compose
+  bclient-service:
+    environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_USER: nikita
+      DB_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      APP_DATA_DIR: /var/bclient/attachments
+    volumes:
+      - .:/app
+      - /var/bclient/attachments:/var/bclient/attachments
+    networks:
+      - bclient-network
+
+volumes:
+  postgres-data:
+
+networks:
+  bclient-network:
+    external: false

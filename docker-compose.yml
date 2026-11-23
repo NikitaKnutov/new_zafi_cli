@@ -1,0 +1,32 @@
+version: "3.9"
+services:
+  bclient-service:
+    container_name: bclient
+    build: .  # ← теперь собираем из Dockerfile, а не используем готовый образ
+    ports:
+      - "127.0.0.1:87:8080"  # ← только localhost!
+    environment:
+      DB_HOST: 192.168.11.11
+      REDIS_HOST: redis-c
+      REDIS_PORT: 6379
+      DB_PORT: 5432
+      APP_DATA_DIR: /var/bclient/attachments
+    volumes:
+      - .:/app               # ← монтируем весь проект внутрь контейнера
+      - /var/bclient/attachments:/var/bclient/attachments
+    networks:
+      - bclient-network
+    depends_on:
+      - redis
+    # Опционально: перезапускать при падении
+    restart: unless-stopped
+
+  redis:
+    container_name: redis-c
+    image: redis:8.10
+    networks:
+      - bclient-network
+
+networks:
+  bclient-network:
+    driver: bridge

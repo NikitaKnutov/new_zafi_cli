@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Где и как работает релиз</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper: #f5f5f5; --color-ink: #2d3142; --color-muted: #4f5d75; --color-accent: #bf4520;
+      --font-sans: 'Geist', system-ui, sans-serif; --font-serif: 'Instrument Serif', 'Noto Serif', serif; --font-mono: 'Geist Mono', ui-monospace, monospace;
+    }
+    body { font-family: var(--font-sans); background: var(--color-paper); color: var(--color-ink);
+           min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 3rem 2rem; }
+    .frame { max-width: 1120px; width: 100%; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    .eyebrow { font-family: var(--font-mono); font-size: 0.66rem; font-weight: 500; letter-spacing: 0.18em;
+               text-transform: uppercase; color: var(--color-muted); margin-bottom: 0.5rem; }
+    h1 { font-family: var(--font-serif); font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem); font-weight: 400;
+         letter-spacing: -0.02em; line-height: 1.15; color: var(--color-ink); margin-bottom: 1.5rem; }
+    .src { font-family: var(--font-mono); font-size: 0.7rem; color: var(--color-muted); margin-top: 1rem; }
+    .src a { color: inherit; }
+    svg { width: 100%; min-width: 1120px; display: block; }
+    @media print { .diagram-container { overflow-x: visible; } svg { min-width: 0; } }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Развёртывание · Zafiran Client</p>
+    <h1>Где и как работает релиз</h1>
+    <div class="diagram-container">
+      <svg viewBox="0 0 1120 548" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="06-deployment-title 06-deployment-desc">
+        <title id="06-deployment-title">Где и как работает релиз</title>
+        <desc id="06-deployment-desc">GitHub Actions собирает jar и по SSH/SCP выкладывает его на сервер в releases/, deploy.sh переключает симлинк current.jar и перезапускает systemd-сервис, который ходит в PostgreSQL и Redis по адресам из окружения.</desc>
+        <defs>
+<marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker>
+<marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#bf4520"/></marker>
+<marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2e5aa8"/></marker>
+
+        </defs>
+        <rect width="100%" height="100%" fill="#f5f5f5"/>
+<rect x="40" y="136" width="272" height="176" rx="8" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.2)" stroke-width="0.8" stroke-dasharray="4,4"/><rect x="52" y="140" width="116" height="12" rx="2" fill="#f5f5f5"/><text x="110.0" y="149" fill="#5a6580" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" font-weight="500" letter-spacing="0.14em">CI · GITHUB ACTIONS</text>
+<rect x="416" y="88" width="376" height="384" rx="8" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.2)" stroke-width="0.8" stroke-dasharray="4,4"/><rect x="428" y="92" width="164" height="12" rx="2" fill="#f5f5f5"/><text x="510.0" y="101" fill="#5a6580" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" font-weight="500" letter-spacing="0.14em">СЕРВЕР · /opt/zafiran-client</text>
+<rect x="832" y="84" width="248" height="360" rx="8" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.2)" stroke-width="0.8" stroke-dasharray="4,4"/><rect x="844" y="88" width="132" height="12" rx="2" fill="#f5f5f5"/><text x="910.0" y="97" fill="#5a6580" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" font-weight="500" letter-spacing="0.14em">ВНЕШНИЕ · АДРЕС ИЗ ENV</text>
+<path d="M288,208 H344 Q352,208 352,200 V188 Q352,180 360,180 H440" fill="none" stroke="#2e5aa8" stroke-width="1.2" marker-end="url(#arrow-link)"/>
+<rect x="356.0" y="160" width="80" height="12" rx="2" fill="#f5f5f5"/><text x="396.0" y="169" fill="#2e5aa8" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">SSH DEPLOY.SH</text>
+<path d="M288,248 H356 Q364,248 364,256 V380 Q364,388 372,388 H440" fill="none" stroke="#2e5aa8" stroke-width="1.2" marker-end="url(#arrow-link)"/>
+<rect x="378.0" y="368" width="48" height="12" rx="2" fill="#f5f5f5"/><text x="402.0" y="377" fill="#2e5aa8" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">SCP JAR</text>
+<path d="M604,240 V328" fill="none" stroke="#4f5d75" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+<rect x="612" y="278" width="48" height="12" rx="2" fill="#f5f5f5"/><text x="636.0" y="287" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">SYMLINK</text>
+<path d="M768,160 H848" fill="none" stroke="#2e5aa8" stroke-width="1.2" marker-end="url(#arrow-link)"/>
+<rect x="776.0" y="140" width="64" height="12" rx="2" fill="#f5f5f5"/><text x="808.0" y="149" fill="#2e5aa8" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">JDBC :5432</text>
+<path d="M768,200 H800 Q808,200 808,208 V368 Q808,376 816,376 H848" fill="none" stroke="#2e5aa8" stroke-width="1.2" marker-end="url(#arrow-link)"/>
+<rect x="816" y="290" width="60" height="12" rx="2" fill="#f5f5f5"/><text x="846.0" y="299" fill="#2e5aa8" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">TCP :6379</text>
+<rect x="64" y="168" width="224" height="120" rx="6" fill="#f5f5f5"/>
+<rect x="64" y="168" width="224" height="120" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<rect x="72" y="176" width="20" height="12" rx="2" fill="none" stroke="#4f5d75" stroke-opacity="0.45" stroke-width="0.8"/><text x="82.0" y="185" fill="#4f5d75" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" font-weight="500" letter-spacing="0.08em">VM</text>
+<text x="76" y="208" fill="#2d3142" font-size="12" font-family="'Geist', system-ui, sans-serif" text-anchor="start" font-weight="600">GitHub runner</text>
+<rect x="76" y="220" width="200" height="24" rx="4" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="0.8"/>
+<text x="84" y="236" fill="#2d3142" font-size="11" font-family="'Geist', system-ui, sans-serif" text-anchor="start" font-weight="500">mvn -B test package</text>
+<text x="268" y="236" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">JDK 25</text>
+<rect x="76" y="252" width="200" height="24" rx="4" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="0.8"/>
+<text x="84" y="268" fill="#2d3142" font-size="11" font-family="'Geist', system-ui, sans-serif" text-anchor="start" font-weight="500">deploy.yml</text>
+<text x="268" y="268" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">push main</text>
+<rect x="440" y="120" width="328" height="120" rx="6" fill="#f5f5f5"/>
+<rect x="440" y="120" width="328" height="120" rx="6" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1"/>
+<rect x="448" y="128" width="48" height="12" rx="2" fill="none" stroke="#bf4520" stroke-opacity="0.45" stroke-width="0.8"/><text x="472.0" y="137" fill="#bf4520" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" font-weight="500" letter-spacing="0.08em">SYSTEMD</text>
+<text x="452" y="160" fill="#2d3142" font-size="12" font-family="'Geist', system-ui, sans-serif" text-anchor="start" font-weight="600">zafiran-client.service</text>
+<rect x="452" y="172" width="304" height="24" rx="4" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="0.8"/>
+<text x="460" y="188" fill="#2d3142" font-size="11" font-family="'Geist', system-ui, sans-serif" text-anchor="start" font-weight="500">current.jar → &lt;sha&gt;</text>
+<text x="748" y="188" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">java -jar</text>
+<rect x="452" y="204" width="304" height="24" rx="4" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="0.8"/>
+<text x="460" y="220" fill="#2d3142" font-size="11" font-family="'Geist', system-ui, sans-serif" text-anchor="start" font-weight="500">deploy.sh</text>
+<text x="748" y="220" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">откат</text>
+<rect x="440" y="328" width="328" height="120" rx="6" fill="#f5f5f5"/>
+<rect x="440" y="328" width="328" height="120" rx="6" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1"/>
+<rect x="448" y="336" width="28" height="12" rx="2" fill="none" stroke="#4f5d75" stroke-opacity="0.45" stroke-width="0.8"/><text x="462.0" y="345" fill="#4f5d75" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" font-weight="500" letter-spacing="0.08em">DIR</text>
+<text x="452" y="368" fill="#2d3142" font-size="12" font-family="'Geist', system-ui, sans-serif" text-anchor="start" font-weight="600">releases/</text>
+<rect x="452" y="380" width="304" height="24" rx="4" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="0.8"/>
+<text x="460" y="396" fill="#2d3142" font-size="11" font-family="'Geist', system-ui, sans-serif" text-anchor="start" font-weight="500">zafiran-client-&lt;sha&gt;.jar</text>
+<text x="748" y="396" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">5 последних</text>
+<rect x="452" y="412" width="304" height="24" rx="4" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="0.8"/>
+<text x="460" y="428" fill="#2d3142" font-size="11" font-family="'Geist', system-ui, sans-serif" text-anchor="start" font-weight="500">previous.jar</text>
+<text x="748" y="428" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">для отката</text>
+<rect x="848" y="116" width="216" height="88" rx="6" fill="#f5f5f5"/>
+<rect x="848" y="116" width="216" height="88" rx="6" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1"/>
+<rect x="856" y="124" width="20" height="12" rx="2" fill="none" stroke="#4f5d75" stroke-opacity="0.45" stroke-width="0.8"/><text x="866.0" y="133" fill="#4f5d75" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" font-weight="500" letter-spacing="0.08em">DB</text>
+<text x="860" y="156" fill="#2d3142" font-size="12" font-family="'Geist', system-ui, sans-serif" text-anchor="start" font-weight="600">PostgreSQL</text>
+<rect x="860" y="168" width="192" height="24" rx="4" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="0.8"/>
+<text x="868" y="184" fill="#2d3142" font-size="11" font-family="'Geist', system-ui, sans-serif" text-anchor="start" font-weight="500">Flyway · validate</text>
+<text x="1044" y="184" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">DB_HOST</text>
+<rect x="848" y="332" width="216" height="88" rx="6" fill="#f5f5f5"/>
+<rect x="848" y="332" width="216" height="88" rx="6" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1"/>
+<rect x="856" y="340" width="20" height="12" rx="2" fill="none" stroke="#4f5d75" stroke-opacity="0.45" stroke-width="0.8"/><text x="866.0" y="349" fill="#4f5d75" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" font-weight="500" letter-spacing="0.08em">KV</text>
+<text x="860" y="372" fill="#2d3142" font-size="12" font-family="'Geist', system-ui, sans-serif" text-anchor="start" font-weight="600">Redis</text>
+<rect x="860" y="384" width="192" height="24" rx="4" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="0.8"/>
+<text x="868" y="400" fill="#2d3142" font-size="11" font-family="'Geist', system-ui, sans-serif" text-anchor="start" font-weight="500">Spring Session</text>
+<text x="1044" y="400" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">REDIS_HOST</text>
+<line x1="40" y1="504" x2="1080" y2="504" stroke="rgba(45,49,66,0.1)" stroke-width="0.8"/>
+<text x="40" y="529" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start" font-weight="500" letter-spacing="0.14em">ЛЕГЕНДА</text>
+<rect x="128" y="519" width="20" height="12" rx="3" fill="rgba(191,69,32,0.08)" stroke="#bf4520"/>
+<text x="156" y="529" fill="#4f5d75" font-size="11" font-family="'Geist', system-ui, sans-serif" text-anchor="start">Сервис</text>
+<rect x="226.24" y="519" width="20" height="12" rx="3" fill="#ffffff" stroke="#2d3142"/>
+<text x="254.24" y="529" fill="#4f5d75" font-size="11" font-family="'Geist', system-ui, sans-serif" text-anchor="start">Хост</text>
+<rect x="310.4" y="519" width="20" height="12" rx="3" fill="rgba(45,49,66,0.05)" stroke="#4f5d75"/>
+<text x="338.4" y="529" fill="#4f5d75" font-size="11" font-family="'Geist', system-ui, sans-serif" text-anchor="start">Данные</text>
+<path d="M408.64,525 H432.64" fill="none" stroke="#2e5aa8" stroke-width="1.2" marker-end="url(#arrow-link)"/>
+<text x="440.64" y="529" fill="#4f5d75" font-size="11" font-family="'Geist', system-ui, sans-serif" text-anchor="start">Через границу зоны</text>
+<path d="M595.36,525 H619.36" fill="none" stroke="#4f5d75" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+<text x="627.36" y="529" fill="#4f5d75" font-size="11" font-family="'Geist', system-ui, sans-serif" text-anchor="start">Симлинк</text>
+      </svg>
+    </div>
+    <p class="src">Источник: .github/workflows/deploy.yml, deploy/deploy.sh, docs/deployment.md · <a href="index.html">все диаграммы</a></p>
+  </div>
+</body>
+</html>

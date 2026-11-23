@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Иерархия сущностей</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper: #f5f5f5; --color-ink: #2d3142; --color-muted: #4f5d75; --color-accent: #bf4520;
+      --font-sans: 'Geist', system-ui, sans-serif; --font-serif: 'Instrument Serif', 'Noto Serif', serif; --font-mono: 'Geist Mono', ui-monospace, monospace;
+    }
+    body { font-family: var(--font-sans); background: var(--color-paper); color: var(--color-ink);
+           min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 3rem 2rem; }
+    .frame { max-width: 1080px; width: 100%; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    .eyebrow { font-family: var(--font-mono); font-size: 0.66rem; font-weight: 500; letter-spacing: 0.18em;
+               text-transform: uppercase; color: var(--color-muted); margin-bottom: 0.5rem; }
+    h1 { font-family: var(--font-serif); font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem); font-weight: 400;
+         letter-spacing: -0.02em; line-height: 1.15; color: var(--color-ink); margin-bottom: 1.5rem; }
+    .src { font-family: var(--font-mono); font-size: 0.7rem; color: var(--color-muted); margin-top: 1rem; }
+    .src a { color: inherit; }
+    svg { width: 100%; min-width: 1080px; display: block; }
+    @media print { .diagram-container { overflow-x: visible; } svg { min-width: 0; } }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">UML-классы · Zafiran Client</p>
+    <h1>Иерархия сущностей</h1>
+    <div class="diagram-container">
+      <svg viewBox="0 0 1080 692" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="09-entity-classes-title 09-entity-classes-desc">
+        <title id="09-entity-classes-title">Иерархия сущностей</title>
+        <desc id="09-entity-classes-desc">Сущности наследуют BaseEntity, TimedEntity и AuditedEntity; Employee реализует UserDetails, AuditedEntity ссылается на Employee как автора, Commission ссылается на Output.</desc>
+        <defs>
+<marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker>
+<marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#bf4520"/></marker>
+<marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2e5aa8"/></marker>
+<marker id="uml-tri" markerWidth="12" markerHeight="10" refX="11" refY="5" orient="auto"><polygon points="1 1, 11 5, 1 9" fill="#f5f5f5" stroke="#2d3142" stroke-width="1"/></marker><marker id="uml-open" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><polyline points="1 1, 9 4, 1 7" fill="none" stroke="#2d3142" stroke-width="1"/></marker><marker id="uml-dia-f" markerWidth="14" markerHeight="8" refX="13" refY="4" orient="auto"><polygon points="1 4, 7 1, 13 4, 7 7" fill="#2d3142"/></marker><marker id="uml-dia-h" markerWidth="14" markerHeight="8" refX="13" refY="4" orient="auto"><polygon points="1 4, 7 1, 13 4, 7 7" fill="#f5f5f5" stroke="#2d3142"/></marker>
+        </defs>
+        <rect width="100%" height="100%" fill="#f5f5f5"/>
+<path d="M440,176 V128" fill="none" stroke="#2d3142" stroke-width="1" marker-end="url(#uml-tri)"/>
+<path d="M400,312 V248" fill="none" stroke="#2d3142" stroke-width="1" marker-end="url(#uml-tri)"/>
+<path d="M840,312 V288 Q840,280 832,280 H488 Q480,280 480,272 V248" fill="none" stroke="#2d3142" stroke-width="1" marker-end="url(#uml-tri)"/>
+<path d="M920,312 V128" fill="none" stroke="#2d3142" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#uml-tri)"/>
+<path d="M240,480 V440 Q240,432 248,432 H392 Q400,432 400,424 V384" fill="none" stroke="#2d3142" stroke-width="1" marker-end="url(#uml-tri)"/>
+<path d="M600,480 V440 Q600,432 592,432 H488 Q480,432 480,424 V384" fill="none" stroke="#2d3142" stroke-width="1" marker-end="url(#uml-tri)"/>
+<path d="M520,528 H360" fill="none" stroke="#2d3142" stroke-width="1" marker-end="url(#uml-open)"/>
+<rect x="496.0" y="510" width="16" height="12" rx="2" fill="#f5f5f5"/><text x="504.0" y="519" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">*</text>
+<rect x="368.0" y="510" width="16" height="12" rx="2" fill="#f5f5f5"/><text x="376.0" y="519" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">1</text>
+<path d="M560,348 H760" fill="none" stroke="#2d3142" stroke-width="1" marker-end="url(#uml-open)"/>
+<rect x="568.0" y="330" width="16" height="12" rx="2" fill="#f5f5f5"/><text x="576.0" y="339" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">*</text>
+<rect x="724.0" y="330" width="32" height="12" rx="2" fill="#f5f5f5"/><text x="740.0" y="339" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">0..1</text>
+<rect x="630.0" y="328" width="60" height="12" rx="2" fill="#f5f5f5"/><text x="660.0" y="337" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">CREATEDBY</text>
+<rect x="320" y="32" width="240" height="96" rx="6" fill="#f5f5f5"/>
+<rect x="320" y="32" width="240" height="96" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="440.0" y="52" fill="#2d3142" font-size="12" font-family="'Geist', system-ui, sans-serif" text-anchor="middle" font-weight="600" font-style="italic">BaseEntity</text>
+<line x1="320" y1="64" x2="560" y2="64" stroke="#2d3142" stroke-opacity="0.3" stroke-width="0.8"/>
+<text x="332" y="82" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">- id: Long</text>
+<line x1="320" y1="88" x2="560" y2="88" stroke="#2d3142" stroke-opacity="0.3" stroke-width="0.8"/>
+<text x="332" y="106" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">+ equals(o): boolean</text>
+<text x="332" y="120" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">+ hashCode(): int</text>
+<rect x="320" y="176" width="240" height="72" rx="6" fill="#f5f5f5"/>
+<rect x="320" y="176" width="240" height="72" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="440.0" y="196" fill="#2d3142" font-size="12" font-family="'Geist', system-ui, sans-serif" text-anchor="middle" font-weight="600" font-style="italic">TimedEntity</text>
+<line x1="320" y1="208" x2="560" y2="208" stroke="#2d3142" stroke-opacity="0.3" stroke-width="0.8"/>
+<text x="332" y="226" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">- createdAt: LocalDateTime</text>
+<text x="332" y="240" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">- updatedAt: LocalDateTime</text>
+<rect x="760" y="32" width="240" height="92" rx="6" fill="#f5f5f5"/>
+<rect x="760" y="32" width="240" height="92" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="880.0" y="48" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" font-weight="500" letter-spacing="0.06em">«interface»</text>
+<text x="880.0" y="60" fill="#2d3142" font-size="12" font-family="'Geist', system-ui, sans-serif" text-anchor="middle" font-weight="600">UserDetails</text>
+<line x1="760" y1="72" x2="1000" y2="72" stroke="#2d3142" stroke-opacity="0.3" stroke-width="0.8"/>
+<text x="772" y="90" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">+ getAuthorities()</text>
+<text x="772" y="104" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">+ isEnabled(): boolean</text>
+<text x="772" y="118" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">+ isCredentialsNonExpired()</text>
+<rect x="320" y="312" width="240" height="72" rx="6" fill="#f5f5f5"/>
+<rect x="320" y="312" width="240" height="72" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="440.0" y="332" fill="#2d3142" font-size="12" font-family="'Geist', system-ui, sans-serif" text-anchor="middle" font-weight="600" font-style="italic">AuditedEntity</text>
+<line x1="320" y1="344" x2="560" y2="344" stroke="#2d3142" stroke-opacity="0.3" stroke-width="0.8"/>
+<text x="332" y="362" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">- createdBy: Employee</text>
+<text x="332" y="376" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">- updatedBy: Employee</text>
+<rect x="760" y="312" width="240" height="124" rx="6" fill="#f5f5f5"/>
+<rect x="760" y="312" width="240" height="124" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="880.0" y="332" fill="#2d3142" font-size="12" font-family="'Geist', system-ui, sans-serif" text-anchor="middle" font-weight="600">Employee</text>
+<line x1="760" y1="344" x2="1000" y2="344" stroke="#2d3142" stroke-opacity="0.3" stroke-width="0.8"/>
+<text x="772" y="362" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">- email: String</text>
+<text x="772" y="376" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">- fullName: String</text>
+<text x="772" y="390" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">- role: SecurityRole</text>
+<line x1="760" y1="396" x2="1000" y2="396" stroke="#2d3142" stroke-opacity="0.3" stroke-width="0.8"/>
+<text x="772" y="414" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">+ getAuthorities()</text>
+<text x="772" y="428" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">+ hasRole(role): boolean</text>
+<rect x="120" y="480" width="240" height="112" rx="6" fill="#f5f5f5"/>
+<rect x="120" y="480" width="240" height="112" rx="6" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1"/>
+<text x="240.0" y="500" fill="#2d3142" font-size="12" font-family="'Geist', system-ui, sans-serif" text-anchor="middle" font-weight="600">Output</text>
+<line x1="120" y1="512" x2="360" y2="512" stroke="#bf4520" stroke-opacity="0.3" stroke-width="0.8"/>
+<text x="132" y="530" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">- sum: BigDecimal</text>
+<text x="132" y="544" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">- totalCommission</text>
+<text x="132" y="558" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">- totalSum</text>
+<text x="132" y="572" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">- history: History</text>
+<text x="132" y="586" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">- status: CommonReference</text>
+<rect x="520" y="480" width="240" height="100" rx="6" fill="#f5f5f5"/>
+<rect x="520" y="480" width="240" height="100" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="640.0" y="500" fill="#2d3142" font-size="12" font-family="'Geist', system-ui, sans-serif" text-anchor="middle" font-weight="600">Commission</text>
+<line x1="520" y1="512" x2="760" y2="512" stroke="#2d3142" stroke-opacity="0.3" stroke-width="0.8"/>
+<text x="532" y="530" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">- percent: BigDecimal</text>
+<text x="532" y="544" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">- commissionSum</text>
+<text x="532" y="558" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">- brokersCommission: Boolean</text>
+<text x="532" y="572" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">- output: Output</text>
+<text x="40" y="628" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">Также наследуют AuditedEntity: Input, Conversion, BankRequisites, CryptoRequisites · TimedEntity: History, Attachment</text>
+<line x1="40" y1="648" x2="1040" y2="648" stroke="rgba(45,49,66,0.1)" stroke-width="0.8"/>
+<text x="40" y="673" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start" font-weight="500" letter-spacing="0.14em">ЛЕГЕНДА</text>
+<path d="M128,669 H156" fill="none" stroke="#2d3142" stroke-width="1" marker-end="url(#uml-tri)"/>
+<text x="164" y="673" fill="#4f5d75" font-size="11" font-family="'Geist', system-ui, sans-serif" text-anchor="start">Наследование</text>
+<path d="M276.48,669 H304.48" fill="none" stroke="#2d3142" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#uml-tri)"/>
+<text x="312.48" y="673" fill="#4f5d75" font-size="11" font-family="'Geist', system-ui, sans-serif" text-anchor="start">Реализация</text>
+<path d="M410.88,669 H438.88" fill="none" stroke="#2d3142" stroke-width="1" marker-end="url(#uml-dia-f)"/>
+<text x="446.88" y="673" fill="#4f5d75" font-size="11" font-family="'Geist', system-ui, sans-serif" text-anchor="start">Композиция</text>
+<path d="M545.28,669 H573.28" fill="none" stroke="#2d3142" stroke-width="1" marker-end="url(#uml-dia-h)"/>
+<text x="581.28" y="673" fill="#4f5d75" font-size="11" font-family="'Geist', system-ui, sans-serif" text-anchor="start">Агрегация</text>
+<path d="M672.64,669 H700.64" fill="none" stroke="#2d3142" stroke-width="1" marker-end="url(#uml-open)"/>
+<text x="708.64" y="673" fill="#4f5d75" font-size="11" font-family="'Geist', system-ui, sans-serif" text-anchor="start">Ассоциация</text>
+<path d="M807.04,669 H835.04" fill="none" stroke="#2d3142" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#uml-open)"/>
+<text x="843.04" y="673" fill="#4f5d75" font-size="11" font-family="'Geist', system-ui, sans-serif" text-anchor="start">Зависимость</text>
+      </svg>
+    </div>
+    <p class="src">Источник: entity/base/*.java, Employee, Output, Commission · <a href="index.html">все диаграммы</a></p>
+  </div>
+</body>
+</html>

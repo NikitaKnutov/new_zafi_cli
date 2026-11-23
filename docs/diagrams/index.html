@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Диаграммы Zafiran Client</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Geist', system-ui, sans-serif; background: #f5f5f5; color: #2d3142; padding: 3rem 1rem; }
+    main { max-width: 720px; margin: 0 auto; }
+    .eyebrow { font-family: 'Geist Mono', ui-monospace, monospace; font-size: .66rem; letter-spacing: .18em; text-transform: uppercase; color: #4f5d75; }
+    h1 { font-family: 'Instrument Serif', 'Noto Serif', serif; font-weight: 400; font-size: 2rem; letter-spacing: -.02em; margin: .5rem 0 1.5rem; }
+    ul { list-style: none; border-top: 1px solid rgba(45,49,66,0.12); }
+    a { display: grid; grid-template-columns: 2.5rem 1fr auto; gap: 1rem; align-items: baseline; padding: .9rem .25rem;
+        border-bottom: 1px solid rgba(45,49,66,0.12); color: inherit; text-decoration: none; }
+    a:hover b { color: #bf4520; }
+    span, em { font-family: 'Geist Mono', ui-monospace, monospace; font-size: .75rem; color: #4f5d75; font-style: normal; }
+    b { font-weight: 600; }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="eyebrow">Diagram Design · Zafiran Client</p>
+    <h1>Диаграммы проекта</h1>
+    <ul>
+      <li><a href="01-architecture.html"><span>01</span><b>Из чего состоит Zafiran Client</b><em>Архитектура</em></a></li>
+      <li><a href="02-layers.html"><span>02</span><b>Слои приложения сверху вниз</b><em>Слои</em></a></li>
+      <li><a href="03-output-states.html"><span>03</span><b>Жизненный цикл заявки на вывод</b><em>Машина состояний</em></a></li>
+      <li><a href="04-output-create.html"><span>04</span><b>Создание заявки на вывод</b><em>Последовательность</em></a></li>
+      <li><a href="05-domain-er.html"><span>05</span><b>Доменная модель: операции и History</b><em>ER-модель</em></a></li>
+      <li><a href="06-deployment.html"><span>06</span><b>Где и как работает релиз</b><em>Развёртывание</em></a></li>
+      <li><a href="07-deploy-flow.html"><span>07</span><b>Логика deploy.sh: переключение и откат</b><em>Блок-схема</em></a></li>
+      <li><a href="08-output-swimlane.html"><span>08</span><b>Кто что делает при выводе средств</b><em>Swimlane</em></a></li>
+      <li><a href="09-entity-classes.html"><span>09</span><b>Иерархия сущностей</b><em>UML-классы</em></a></li>
+      <li><a href="10-access-matrix.html"><span>10</span><b>Кто что видит и может делать</b><em>Матрица доступа</em></a></li>
+    </ul>
+  </main>
+</body>
+</html>

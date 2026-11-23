@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Кто что делает при выводе средств</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper: #f5f5f5; --color-ink: #2d3142; --color-muted: #4f5d75; --color-accent: #bf4520;
+      --font-sans: 'Geist', system-ui, sans-serif; --font-serif: 'Instrument Serif', 'Noto Serif', serif; --font-mono: 'Geist Mono', ui-monospace, monospace;
+    }
+    body { font-family: var(--font-sans); background: var(--color-paper); color: var(--color-ink);
+           min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 3rem 2rem; }
+    .frame { max-width: 1224px; width: 100%; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    .eyebrow { font-family: var(--font-mono); font-size: 0.66rem; font-weight: 500; letter-spacing: 0.18em;
+               text-transform: uppercase; color: var(--color-muted); margin-bottom: 0.5rem; }
+    h1 { font-family: var(--font-serif); font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem); font-weight: 400;
+         letter-spacing: -0.02em; line-height: 1.15; color: var(--color-ink); margin-bottom: 1.5rem; }
+    .src { font-family: var(--font-mono); font-size: 0.7rem; color: var(--color-muted); margin-top: 1rem; }
+    .src a { color: inherit; }
+    svg { width: 100%; min-width: 1224px; display: block; }
+    @media print { .diagram-container { overflow-x: visible; } svg { min-width: 0; } }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Swimlane · Zafiran Client</p>
+    <h1>Кто что делает при выводе средств</h1>
+    <div class="diagram-container">
+      <svg viewBox="0 0 1224 464" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="08-output-swimlane-title 08-output-swimlane-desc">
+        <title id="08-output-swimlane-title">Кто что делает при выводе средств</title>
+        <desc id="08-output-swimlane-desc">Клиент создаёт заявку, система ставит её в NEW и блокирует сумму, брокер обрабатывает, клиент подтверждает, брокер исполняет, система проводит списание.</desc>
+        <defs>
+<marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker>
+<marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#bf4520"/></marker>
+<marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2e5aa8"/></marker>
+
+        </defs>
+        <rect width="100%" height="100%" fill="#f5f5f5"/>
+<rect x="40" y="56" width="1144" height="112" fill="rgba(45,49,66,0.02)"/>
+<text x="48" y="116" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start" font-weight="500" letter-spacing="0.14em">КЛИЕНТ</text>
+<text x="48" y="228" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start" font-weight="500" letter-spacing="0.14em">БРОКЕР / АДМИН</text>
+<rect x="40" y="280" width="1144" height="112" fill="rgba(45,49,66,0.02)"/>
+<text x="48" y="340" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start" font-weight="500" letter-spacing="0.14em">СИСТЕМА</text>
+<line x1="40" y1="56" x2="1184" y2="56" stroke="rgba(45,49,66,0.12)" stroke-width="1"/>
+<line x1="40" y1="168" x2="1184" y2="168" stroke="rgba(45,49,66,0.12)" stroke-width="1"/>
+<line x1="40" y1="280" x2="1184" y2="280" stroke="rgba(45,49,66,0.12)" stroke-width="1"/>
+<line x1="40" y1="392" x2="1184" y2="392" stroke="rgba(45,49,66,0.12)" stroke-width="1"/>
+<path d="M280,112 H288 Q296,112 296,120 V328 Q296,336 304,336 H312" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M456,336 H464 Q472,336 472,328 V232 Q472,224 480,224 H488" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M632,224 H640 Q648,224 648,216 V120 Q648,112 656,112 H664" fill="none" stroke="#bf4520" stroke-width="1.2" marker-end="url(#arrow-accent)"/>
+<path d="M808,112 H816 Q824,112 824,120 V216 Q824,224 832,224 H840" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M984,224 H992 Q1000,224 1000,232 V328 Q1000,336 1008,336 H1016" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<rect x="136" y="80" width="144" height="64" rx="6" fill="#f5f5f5"/>
+<rect x="136" y="80" width="144" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="208.0" y="114.0" fill="#2d3142" font-size="12" font-family="'Geist', system-ui, sans-serif" text-anchor="middle" font-weight="600">Создать заявку</text>
+<text x="208.0" y="130.0" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">POST /output/create</text>
+<rect x="312" y="304" width="144" height="64" rx="6" fill="#f5f5f5"/>
+<rect x="312" y="304" width="144" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="384.0" y="338.0" fill="#2d3142" font-size="12" font-family="'Geist', system-ui, sans-serif" text-anchor="middle" font-weight="600">Новая заявка</text>
+<text x="384.0" y="354.0" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">NEW · BLOCKED</text>
+<rect x="488" y="192" width="144" height="64" rx="6" fill="#f5f5f5"/>
+<rect x="488" y="192" width="144" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="560.0" y="226.0" fill="#2d3142" font-size="12" font-family="'Geist', system-ui, sans-serif" text-anchor="middle" font-weight="600">Обработать</text>
+<text x="560.0" y="242.0" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">реквизиты · комиссии</text>
+<rect x="664" y="80" width="144" height="64" rx="6" fill="#f5f5f5"/>
+<rect x="664" y="80" width="144" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="736.0" y="114.0" fill="#2d3142" font-size="12" font-family="'Geist', system-ui, sans-serif" text-anchor="middle" font-weight="600">Подтвердить</text>
+<text x="736.0" y="130.0" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">confirm-by-client</text>
+<rect x="840" y="192" width="144" height="64" rx="6" fill="#f5f5f5"/>
+<rect x="840" y="192" width="144" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="912.0" y="226.0" fill="#2d3142" font-size="12" font-family="'Geist', system-ui, sans-serif" text-anchor="middle" font-weight="600">Исполнить</text>
+<text x="912.0" y="242.0" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">GET /output/execute</text>
+<rect x="1016" y="304" width="144" height="64" rx="6" fill="#f5f5f5"/>
+<rect x="1016" y="304" width="144" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="1088.0" y="338.0" fill="#2d3142" font-size="12" font-family="'Geist', system-ui, sans-serif" text-anchor="middle" font-weight="600">Списание</text>
+<text x="1088.0" y="354.0" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">EXECUTED · −sum</text>
+<line x1="40" y1="420" x2="1184" y2="420" stroke="rgba(45,49,66,0.1)" stroke-width="0.8"/>
+<text x="40" y="445" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start" font-weight="500" letter-spacing="0.14em">ЛЕГЕНДА</text>
+<rect x="128" y="435" width="20" height="12" rx="3" fill="#ffffff" stroke="#2d3142"/>
+<text x="156" y="445" fill="#4f5d75" font-size="11" font-family="'Geist', system-ui, sans-serif" text-anchor="start">Шаг</text>
+<path d="M205.12,441 H229.12" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<text x="237.12" y="445" fill="#4f5d75" font-size="11" font-family="'Geist', system-ui, sans-serif" text-anchor="start">Передача</text>
+<path d="M321.44,441 H345.44" fill="none" stroke="#bf4520" stroke-width="1.2" marker-end="url(#arrow-accent)"/>
+<text x="353.44" y="445" fill="#4f5d75" font-size="11" font-family="'Geist', system-ui, sans-serif" text-anchor="start">Ожидание клиента</text>
+      </svg>
+    </div>
+    <p class="src">Источник: OutputController, OutputService · успешный путь, отмены — на диаграмме статусов · <a href="index.html">все диаграммы</a></p>
+  </div>
+</body>
+</html>
